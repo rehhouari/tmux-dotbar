@@ -20,6 +20,7 @@ fg=$(get_tmux_option "@tmux-dotbar-fg" '#475266')
 fg_current=$(get_tmux_option "@tmux-dotbar-fg-current" '#BFBDB6')
 fg_session=$(get_tmux_option "@tmux-dotbar-fg-session" '#565B66')
 fg_prefix=$(get_tmux_option "@tmux-dotbar-fg-prefix" '#95E6CB')
+bg_prefix=$(get_tmux_option "@tmux-dotbar-bg-prefix" "$bg")
 
 # bold options
 bold_status=$(get_tmux_option "@tmux-dotbar-bold-status" false)
@@ -32,9 +33,9 @@ left_state=$(get_tmux_option "@tmux-dotbar-left" true)
 
 # Conditionally apply 'nobold' if @tmux-dotbar-bold-status is true
 if [ "$bold_status" = true ]; then
-  status_left=$("$left_state" && get_tmux_option "@tmux-dotbar-status-left" "#[bg=$bg,fg=$fg_session]#{?client_prefix,, #S }#[bg=$fg_prefix,fg=$bg,nobold]#{?client_prefix, #S ,}#[bg=$bg,fg=${fg_session}]")
+  status_left=$("$left_state" && get_tmux_option "@tmux-dotbar-status-left" "#[bg=$bg,fg=$fg_session]#{?client_prefix,, #S }#[bg=$fg_prefix,fg=$bg_prefix,nobold]#{?client_prefix, #S ,}#[bg=$bg,fg=${fg_session}]")
 else
-  status_left=$("$left_state" && get_tmux_option "@tmux-dotbar-status-left" "#[bg=$bg,fg=$fg_session]#{?client_prefix,, #S }#[bg=$fg_prefix,fg=$bg,bold]#{?client_prefix, #S ,}#[bg=$bg,fg=${fg_session}]")
+  status_left=$("$left_state" && get_tmux_option "@tmux-dotbar-status-left" "#[bg=$bg,fg=$fg_session]#{?client_prefix,, #S }#[bg=$fg_prefix,fg=$bg_prefix,bold]#{?client_prefix, #S ,}#[bg=$bg,fg=${fg_session}]")
 fi
 
 right_state=$(get_tmux_option "@tmux-dotbar-right" false)
@@ -84,8 +85,8 @@ tmux set-option -g window-status-format "$window_status_format"
 "$show_maximized_icon_for_all_tabs" && tmux set-option -g window-status-format "${window_status_format}#{?window_zoomed_flag,${maximized_pane_icon},}"
 
 # Set bell and activity styles that work with the theme
-tmux set-option -g window-status-bell-style "bg=${fg_prefix},fg=${bg},bold"
-tmux set-option -g window-status-activity-style "bg=${fg_current},fg=${bg}"
+tmux set-option -g window-status-bell-style "bg=${fg_prefix},fg=${bg_prefix},bold"
+tmux set-option -g window-status-activity-style "bg=${fg_current},fg=${bg_prefix}"
 
 if [ "$bold_current_window" = true ]; then
   tmux set-option -g window-status-current-format "#[bg=${bg},fg=${fg_current},bold]${window_status_format}#[fg=#39BAE6,bg=${bg}]#{?window_zoomed_flag,${maximized_pane_icon},}#[fg=${bg},bg=default]"
